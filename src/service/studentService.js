@@ -1,4 +1,5 @@
 import * as repo from '../repository/studentRepository.js';
+import {findStudentsByName} from "../repository/studentRepository.js";
 
 export const addStudent = async ({id, name, password}) => {
     if (await repo.findStudentById(id)) {
@@ -17,25 +18,50 @@ export const findStudent = async (id) => {
 }
 
 export const deleteStudent = async (id) => {
-    // TODO
+    const student = await repo.deleteStudentById(id);
+    if (student) {
+        student.password = undefined;
+    }
+    return student;
 }
 
 export const updateStudent = async (id, data) => {
-    // TODO
+    const student = await repo.updateStudent(id, data);
+    if (student) {
+        const st = await repo.findStudentById(id)
+        st.scores = undefined;
+        return st
+    }
 }
 
 export const addScore = async (id, exam, score) => {
-    // TODO
+    return repo.updateStudentScore(id, exam, score);
 }
 
 export const findByName = async (name) => {
-    // TODO
+    const students = await repo.findStudentsByName(name);
+    return students.map(s => {
+        s.password = undefined
+        return s
+    });
+
 }
 
 export const countByNames = async (names) => {
-    // TODO
+    return repo.countStudentsByName(names);
 }
 
 export const findByMinScore = async (exam, minScore) => {
-    // TODO
+    const students = await repo.findStudentsMinScore(exam, minScore);
+
+    return students.map(s => {
+        s.password = undefined
+        return s
+    });
+
+    // const newStudents = []
+    // for (const student of students) {
+    //     newStudents.push(await findStudent(student._id));
+    // }
+    // return newStudents;
 }
