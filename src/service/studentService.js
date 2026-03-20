@@ -1,5 +1,4 @@
 import * as repo from '../repository/studentRepository.js';
-import {findStudentsByName} from "../repository/studentRepository.js";
 
 export const addStudent = async ({id, name, password}) => {
     if (await repo.findStudentById(id)) {
