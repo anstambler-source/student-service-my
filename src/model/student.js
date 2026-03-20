@@ -12,12 +12,12 @@ const studentSchema = new mongoose.Schema({
     }
 }, {
     versionKey: false,
-    toJSON: {
-        transform: (doc, ret) => {
-            ret.id = ret._id;
-            delete ret._id;
-        }
-    }
+    // toJSON: {
+    //     transform: (doc, ret) => {
+    //         ret.id = ret._id;
+    //         delete ret._id;
+    //     }
+    // }
 })
 
 const Student = mongoose.model('Student', studentSchema, 'college');

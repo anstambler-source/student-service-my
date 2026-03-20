@@ -5,23 +5,23 @@ export function createStudent(student) {
 }
 
 export function findStudentById(id) {
-    return Student.findById(id);
+    return Student.findById(id).lean().exec(); // lean vozvra6aet ne document, a js object
 }
 
 export function deleteStudentById(id) {
-    return Student.findByIdAndDelete(id);
+    return Student.findByIdAndDelete(id).lean().exec(); // exec vozvra6aet promis
 }
 
 export function updateStudent(id, data){
-    return Student.findByIdAndUpdate(id, data);
+    return Student.findByIdAndUpdate(id, data, {new: true}).lean().exec(); // {new: true} vozvra6aet posle update novoe
 }
 
 export function updateStudentScore(id, exam, score){
-    return Student.findByIdAndUpdate(id, {$set: {[`scores.${exam}`]: score}});
+    return Student.findByIdAndUpdate(id, {$set: {[`scores.${exam}`]: score}}).lean().exec();
 }
 
 export function findStudentsByName(name) {
-    return Student.find({name: new RegExp(`^${name}$`, 'i')});
+    return Student.find({name: new RegExp(`^${name}$`, 'i')}).lean().exec();
 }
 
 export function countStudentsByName(names) {
@@ -32,5 +32,5 @@ export function countStudentsByName(names) {
 }
 
 export function findStudentsMinScore(exam, minScore) {
-    return Student.find({[`scores.${exam}`]: {$gte: minScore}});
+    return Student.find({[`scores.${exam}`]: {$gte: minScore}}).lean().exec();
 }
