@@ -17,10 +17,12 @@ export const deleteStudent = async (id) => {
 }
 
 export const updateStudent = async (id, data) => {
-    const student = (await repo.updateStudent(id, data)).toObject();
-    if (student) {
-        student.scores = undefined
+    const studentDoc = await repo.updateStudent(id, data);
+    if (!studentDoc) {
+        return null
     }
+    const student = studentDoc.toObject()
+    student.scores = undefined
     return student;
 }
 

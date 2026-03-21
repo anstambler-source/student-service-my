@@ -13,7 +13,7 @@ export function deleteStudentById(id) {
 }
 
 export function updateStudent(id, data){
-    return Student.findByIdAndUpdate(id, data, {new: true}).exec(); // {new: true} vozvra6aet posle update novoe
+    return Student.findByIdAndUpdate(id, data, {returnDocument: 'after'}).exec(); // {new: true}(ustarev6ee) ili {returnDocument: 'after'} vozvra6aet posle update obnovlenniy document
 }
 
 export function updateStudentScore(id, exam, score){

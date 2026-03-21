@@ -4,7 +4,7 @@ export const addStudentSchema = Joi.object({
     id: Joi.number().integer().required(),
     name: Joi.string().required(),
     password: Joi.string().required(),
-})
+}).options({convert: false})
 
 export const updateStudentSchema = Joi.object({
     name: Joi.string(),
@@ -14,4 +14,4 @@ export const updateStudentSchema = Joi.object({
 export const scoreSchema = Joi.object({
     examName: Joi.string().required(),
     score: Joi.number().integer().min(0).max(100).required()
-})
+}).options({convert: false})
